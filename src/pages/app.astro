@@ -498,6 +498,8 @@ import '../styles/global.css';
       // ============ 初始化 ============
       $('b-date').value = today();
       $('p-date').value = today();
+      /* slug 默认值：日期 + 随机后缀（用户可改） */
+      $('b-slug').value = today().replaceAll('-', '') + '-' + rand4();
       refreshGhStatus();
       loadRead();
       show('read');
