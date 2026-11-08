@@ -1,8 +1,10 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
-import { photos } from '../../data/photos';
+import photosData from '../../data/photos.json';
 import { SITE } from '../../consts';
+
+const photos = [...photosData].reverse();
 
 const images = import.meta.glob<{ default: ImageMetadata }>(
   '../../assets/photos/*.{jpg,jpeg,png,webp}',

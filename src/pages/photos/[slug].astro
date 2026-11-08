@@ -2,10 +2,14 @@
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Comments from '../../components/Comments.astro';
-import { photos } from '../../data/photos';
 import { SITE } from '../../consts';
 
-export function getStaticPaths() {
+/* getStaticPaths 自包含：数据在函数内部动态导入。
+   （Astro 编译器会把 getStaticPaths 提升到模块顶部并 tree-shake
+     仅被它引用的顶层声明——引用外部 const 会得到 undefined） */
+export async function getStaticPaths() {
+  const photosData = (await import('../../data/photos.json')).default;
+  const photos = [...photosData].reverse();
   return photos.map((p, i) => ({
     params: { slug: p.slug },
     props: {
