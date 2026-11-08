@@ -36,7 +36,7 @@ const resolve = (file: string) =>
                 <time class="feed-date">{p.date}</time>
               </div>
             </div>
-            <a class="feed-cover" href={`/photos/${p.slug}/`} aria-label={p.caption}>
+            <a class="feed-cover" href={`/photos/${p.id}/`} aria-label={p.caption}>
               {img && (
                 <Image
                   src={img.default}
@@ -50,7 +50,7 @@ const resolve = (file: string) =>
             </a>
             <div class="feed-body">
               <h2 class="feed-title">
-                <a href={`/photos/${p.slug}/`}>{p.caption}</a>
+                <a href={`/photos/${p.id}/`}>{p.caption}</a>
               </h2>
             </div>
           </article>

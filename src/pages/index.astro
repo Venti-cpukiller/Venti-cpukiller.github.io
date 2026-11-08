@@ -150,7 +150,7 @@ const featuredWorks = (await getCollection('works'))
                   </div>
                   <a
                     class="feed-cover"
-                    href={`/photos/${p.slug}/`}
+                    href={`/photos/${p.id}/`}
                     aria-label={p.caption}
                   >
                     {img && (
@@ -166,7 +166,7 @@ const featuredWorks = (await getCollection('works'))
                   </a>
                   <div class="feed-body">
                     <h2 class="feed-title">
-                      <a href={`/photos/${p.slug}/`}>{p.caption}</a>
+                      <a href={`/photos/${p.id}/`}>{p.caption}</a>
                     </h2>
                   </div>
                 </article>

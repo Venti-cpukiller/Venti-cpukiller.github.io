@@ -11,7 +11,7 @@ export async function getStaticPaths() {
   const photosData = (await import('../../data/photos.json')).default;
   const photos = [...photosData].reverse();
   return photos.map((p, i) => ({
-    params: { slug: p.slug },
+    params: { id: p.id },
     props: {
       photo: p,
       prev: photos[(i - 1 + photos.length) % photos.length],
@@ -46,7 +46,7 @@ const img = images['../../assets/photos/' + photo.file.replace('./', '')];
         id="like-btn"
         class="like-btn"
         type="button"
-        data-id={photo.slug}
+        data-id={photo.id}
         aria-label="点赞这张照片"
       >
         <span class="like-glyph" aria-hidden="true">♥</span>
@@ -73,12 +73,12 @@ const img = images['../../assets/photos/' + photo.file.replace('./', '')];
     <nav class="photo-nav">
       {
         prev && (
-          <a href={`/photos/${prev.slug}/`}>← {prev.caption}</a>
+          <a href={`/photos/${prev.id}/`}>← {prev.caption}</a>
         )
       }
       {
         next && (
-          <a class="photo-nav-next" href={`/photos/${next.slug}/`}>
+          <a class="photo-nav-next" href={`/photos/${next.id}/`}>
             {next.caption} →
           </a>
         )
