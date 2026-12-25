@@ -1,9 +1,16 @@
 /* 管理台 Service Worker：网络优先（外壳仅离线兜底） */
-const CACHE = 'app-shell-v2';
+// 版本号只影响「离线兜底外壳」，改了 SHELL 内容必须跟着改版本号，
+// 否则旧缓存里的旧外壳会一直被沿用（第 3 次踩这个坑了）
+const CACHE = 'app-shell-v3';
 const SHELL = ['/app/', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png'];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  e.waitUntil(
+    caches
+      .open(CACHE)
+      .then((c) => c.addAll(SHELL))
+      .then(() => self.skipWaiting()),
+  );
 });
 
 self.addEventListener('activate', (e) => {

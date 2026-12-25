@@ -23,8 +23,10 @@ jobs:
         with:
           node-version: 22
 
+      # 这个脚本只用到 sharp；npm ci 会把 astro / wrangler 等全套依赖都装上，
+      # 对一个「只压图」的任务是纯浪费。这里只装真正需要的那一个包
       - name: Install deps
-        run: npm ci
+        run: npm install sharp@0.35.5 --no-save --no-audit --no-fund
 
       - name: Process raw photos
         run: node scripts/process-uploads.mjs
@@ -34,6 +36,11 @@ jobs:
           git config user.name "venti-bot"
           git config user.email "bot@users.noreply.github.com"
           git add -A
-          git diff --cached --quiet && echo "nothing to commit" && exit 0
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+            exit 0
+          fi
           git commit -m "📷 photos: process app uploads"
+          # 上传期间远端可能已有新提交，先 rebase 再推，避免被拒
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
           git push

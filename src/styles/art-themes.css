@@ -46,7 +46,6 @@ html[data-art='sketch'] .button,
 html[data-art='sketch'] .theme-toggle,
 html[data-art='sketch'] .menu-toggle,
 html[data-art='sketch'] .bgm-toggle,
-html[data-art='sketch'] .photo-placeholder,
 html[data-art='sketch'] .prose pre,
 html[data-art='sketch'] .prose code,
 html[data-art='sketch'] .mobile-menu a {
@@ -59,10 +58,6 @@ html[data-art='sketch'] .prose h2 {
 
 html[data-art='sketch'] .prose blockquote {
   border-left: 3px dashed var(--accent);
-}
-
-html[data-art='sketch'] .post-list li + li {
-  border-top: 2px dashed var(--border);
 }
 
 html[data-art='sketch'] .article-meta {
@@ -340,29 +335,6 @@ html[data-art='zzz'] .article-cover {
   border-radius: 0;
   border: 2px solid var(--border);
   box-shadow: 8px 8px 0 var(--accent-soft);
-}
-
-/* 照片墙：直角 + 硬阴影 + 悬停微缩放 */
-html[data-art='zzz'] .photo-card {
-  border: 2px solid var(--border);
-  border-radius: 0;
-}
-
-html[data-art='zzz'] .photo-card:hover {
-  box-shadow: 6px 6px 0 var(--accent);
-  transform: translate(-2px, -2px);
-}
-
-html[data-art='zzz'] .photo-card:hover img {
-  transform: scale(1.03);
-}
-
-html[data-art='zzz'] .photo-card img {
-  transition: transform 0.4s ease;
-}
-
-html[data-art='zzz'] .photo-card figcaption {
-  border-top: 2px solid var(--border);
 }
 
 /* ============ 加大剂量：味要冲 ============ */

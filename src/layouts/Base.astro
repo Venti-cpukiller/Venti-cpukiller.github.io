@@ -21,6 +21,14 @@ const nav = [
 ];
 
 const current = Astro.url.pathname;
+
+// canonical / og:url 要带上查询串（如 /?from=xxx），否则同一页面会被搜索引擎当成不同 URL；
+// 404 页没有真实地址，不输出 canonical，避免让它去认领一个不存在的 URL
+const canonical = Astro.site
+  ? new URL(Astro.url.pathname + Astro.url.search, Astro.site)
+  : undefined;
+const isNotFound = current === '/404' || current === '/404/';
+
 const isActive = (href: string) => {
   if (href === '/') return current === '/' ? 'page' : undefined;
   if (href.includes('#') || !href.startsWith('/')) return undefined;
@@ -36,12 +44,12 @@ const isActive = (href: string) => {
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    {canonical && !isNotFound && <link rel="canonical" href={canonical} />}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)} />
-    <meta property="og:image" content={new URL(ogImage ?? '/img/avatar.jpg', Astro.site)} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    {canonical && <meta property="og:image" content={new URL(ogImage ?? '/img/avatar.jpg', Astro.site)} />}
     <meta name="twitter:card" content="summary" />
     <title>{title}</title>
     <ClientRouter />
@@ -130,7 +138,7 @@ const isActive = (href: string) => {
                     `${c.label}：${c.value || '待补'}`
                   )}
                 </span>
-                {i < SITE.contact.length - 1 && ' · '}
+                {i < SITE.contact.length - 1 && <span class="contact-sep"> · </span>}
               </>
             ))
           }

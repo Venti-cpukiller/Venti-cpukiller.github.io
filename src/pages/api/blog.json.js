@@ -14,8 +14,13 @@ export const GET = async () => {
       url: `/blog/${p.id}/`,
     }));
 
+  // updated 取「最新一篇文章的日期」而不是 new Date()：
+  // 后者每次构建都变，让这个文件永远处于「已改动」状态，
+  // 也失去了「这份数据什么时候变的」这个含义
+  const updated = posts.length ? posts[0].date : null;
+
   return new Response(
-    JSON.stringify({ updated: new Date().toISOString(), posts }, null, 2),
+    JSON.stringify({ updated, posts }, null, 2),
     {
       headers: { 'Content-Type': 'application/json; charset=utf-8' },
     },

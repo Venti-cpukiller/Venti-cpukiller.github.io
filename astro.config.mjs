@@ -6,5 +6,8 @@ import sitemap from '@astrojs/sitemap';
 // 例如 https://你的用户名.github.io
 export default defineConfig({
   site: 'https://venti-cpukiller.github.io',
-  integrations: [sitemap()],
+  integrations: [
+    // /app/ 已标记 noindex，不应再被 sitemap 主动推给搜索爬虫
+    sitemap({ filter: (page) => !page.includes('/app/') }),
+  ],
 });
